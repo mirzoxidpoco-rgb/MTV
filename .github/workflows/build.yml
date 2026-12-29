@@ -1,4 +1,4 @@
-name: MTV APK
+name: 【entity-MTV¦canonical_name=MTV】 APK
 on: [workflow_dispatch, push]
 jobs:
   build:
@@ -6,18 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ZIP ochish
-        run: |
-          unzip -o "*.zip"
-          printf "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositories { google(); mavenCentral() } }\nrootProject.name='MTV'\ninclude ':app'\n" > MTV/settings.gradle
-          sed -i "s/.*buildTypes.*/  buildTypes { debug { } ; release { minifyEnabled false } }/" MTV/app/build.gradle
-          cat MTV/app/build.gradle
+        run: unzip -o MTV2.zip
       - name: TorrServe yuklash
         run: |
-          mkdir -p MTV/app/src/main/jniLibs/arm64-v8a
+          mkdir -p 【entity-MTV¦canonical_name=MTV】/app/src/main/jniLibs/arm64-v8a
           URL=$(curl -s https://api.github.com/repos/YouROK/TorrServer/releases/latest | grep browser_download_url | grep 'TorrServer-android-arm64' | head -1 | cut -d'"' -f4)
           echo "TorrServe: $URL"
-          curl -L "$URL" -o MTV/app/src/main/jniLibs/arm64-v8a/libtorrserve.so
-          ls -lh MTV/app/src/main/jniLibs/arm64-v8a/
+          curl -L "$URL" -o 【entity-MTV¦canonical_name=MTV】/app/src/main/jniLibs/arm64-v8a/libtorrserve.so
+          ls -lh 【entity-MTV¦canonical_name=MTV】/app/src/main/jniLibs/arm64-v8a/
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -26,7 +22,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: APK yigish
-        working-directory: MTV
+        working-directory: 【entity-MTV¦canonical_name=MTV】
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
