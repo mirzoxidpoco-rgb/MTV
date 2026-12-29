@@ -1,0 +1,32 @@
+name: MTV APK
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZIP ochish
+        run: |
+          unzip -o "*.zip"
+          ls -R MTV | head -50
+      - name: TorrServe yuklash
+        run: |
+          mkdir -p MTV/app/src/main/jniLibs/arm64-v8a
+          URL=$(curl -s https://api.github.com/repos/YouROK/TorrServe/releases/latest | grep browser_download_url | grep -iE 'android.*arm64|arm64.*android' | head -1 | cut -d'"' -f4)
+          echo "TorrServe: $URL"
+          curl -L "$URL" -o MTV/app/src/main/jniLibs/arm64-v8a/libtorrserve.so
+          ls -lh MTV/app/src/main/jniLibs/arm64-v8a/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: APK yigish
+        working-directory: MTV
+        run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MTV-debug-apk
+          path: MTV/app/build/outputs/apk/debug/*.apk
