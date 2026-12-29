@@ -8,11 +8,12 @@ jobs:
       - name: ZIP ochish
         run: |
           unzip -o "*.zip"
-          ls -R MTV | head -50
+          printf "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositories { google(); mavenCentral() } }\nrootProject.name='MTV'\ninclude ':app'\n" > MTV/settings.gradle
+          cat MTV/settings.gradle
       - name: TorrServe yuklash
         run: |
           mkdir -p MTV/app/src/main/jniLibs/arm64-v8a
-                    URL=$(curl -s https://api.github.com/repos/YouROK/TorrServer/releases/latest | grep browser_download_url | grep 'TorrServer-android-arm64' | head -1 | cut -d'"' -f4)
+          URL=$(curl -s https://api.github.com/repos/YouROK/TorrServer/releases/latest | grep browser_download_url | grep 'TorrServer-android-arm64' | head -1 | cut -d'"' -f4)
           echo "TorrServe: $URL"
           curl -L "$URL" -o MTV/app/src/main/jniLibs/arm64-v8a/libtorrserve.so
           ls -lh MTV/app/src/main/jniLibs/arm64-v8a/
