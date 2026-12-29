@@ -9,7 +9,9 @@ jobs:
         run: |
           unzip -o "*.zip"
           printf "pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositories { google(); mavenCentral() } }\nrootProject.name='MTV'\ninclude ':app'\n" > MTV/settings.gradle
-          cat MTV/settings.gradle
+          sed -i "s/release()/release/" MTV/app/build.gradle
+          sed -i "s/debug()/debug/" MTV/app/build.gradle
+          cat MTV/app/build.gradle
       - name: TorrServe yuklash
         run: |
           mkdir -p MTV/app/src/main/jniLibs/arm64-v8a
